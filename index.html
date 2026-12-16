@@ -24,230 +24,92 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./assets/base.css">
 <style>
-  body{
-    min-height:100vh;
-    min-height:100dvh;
-    display:flex;
-    flex-direction:column;
-  }
-  .wrap{
-    flex:1;
-    width:100%;
-    max-width:920px;
-    margin:0 auto;
-    padding:clamp(24px,5vw,52px) clamp(22px,5vw,48px) clamp(28px,6vw,64px);
-    display:flex;
-    flex-direction:column;
-  }
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+  .wrap{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:clamp(20px,4vw,40px) clamp(18px,4vw,40px) clamp(28px,6vw,56px)}
 
   /* ---------- top nav ---------- */
-  nav{
-    display:flex;
-    align-items:center;
-    gap:14px;
-    flex-wrap:wrap;
-    padding-bottom:clamp(20px,5vw,34px);
-    border-bottom:1px solid var(--line-soft);
-  }
+  nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-bottom:clamp(16px,3vw,22px);border-bottom:1px solid var(--line)}
   .mark{font-size:15px;margin-right:auto}
-  .nav-links{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px clamp(14px,3vw,26px);
-    align-items:baseline;
-  }
-  .nav-links a{
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:0.06em;
-    color:var(--muted);
-    text-decoration:none;
-    padding-bottom:2px;
-    border-bottom:1px solid transparent;
-    transition:color 0.18s ease,border-color 0.18s ease;
-  }
-  .nav-links a:hover,.nav-links a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
+  .nav-links{display:flex;flex-wrap:wrap;gap:10px clamp(14px,2.6vw,24px);align-items:baseline}
+  .nav-links a{font-family:var(--mono);font-size:12.5px;letter-spacing:0.06em;color:var(--muted);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+  .nav-links a:hover,.nav-links a:focus-visible,.nav-links a[aria-current="true"]{color:var(--cyan);border-color:var(--cyan)}
 
-  /* ---------- hero ---------- */
-  .hero{margin-top:clamp(30px,7vw,60px)}
-  .plot{
-    width:100%;
-    margin:0 0 clamp(28px,5vw,40px);
-  }
-  .plot svg{width:100%;height:auto;display:block;overflow:visible}
-  .line{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-  .line-a{stroke:var(--amber)}
-  .line-b{stroke:var(--cyan);opacity:0.85;stroke-width:2}
-  .dot{filter:drop-shadow(0 0 5px currentColor)}
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:clamp(11.5px,2.4vw,13px);
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    color:var(--cyan);
-    margin-bottom:18px;
-  }
-  h1{
-    font-family:var(--sans);
-    font-weight:600;
-    font-size:clamp(26px,6vw,50px);
-    line-height:1.28;
-    letter-spacing:-0.015em;
-    color:var(--ink);
-    max-width:17ch;
-  }
+  /* ---------- intro ---------- */
+  .intro{margin:clamp(26px,5vw,44px) 0 clamp(20px,4vw,30px)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}
+  h1{font-family:var(--sans);font-weight:600;font-size:clamp(24px,4.4vw,38px);line-height:1.25;letter-spacing:-0.015em;max-width:24ch}
   h1 em{font-style:normal;color:var(--amber)}
-  .status{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-top:clamp(24px,5vw,36px);
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--muted);
-  }
-  .pulse{
-    width:7px;height:7px;border-radius:50%;
-    background:var(--amber);
-    box-shadow:0 0 0 0 rgba(var(--amber-rgb),0.5);
-    animation:pulse 2.4s ease-out infinite;
-    flex:none;
-  }
 
-  /* ---------- section shell ---------- */
-  .section{margin-top:clamp(46px,9vw,84px)}
-  .section-head{
-    display:flex;
-    align-items:baseline;
-    gap:12px;
-    margin-bottom:clamp(18px,3vw,24px);
-  }
-  .section-label{
-    font-family:var(--mono);
-    font-size:11.5px;
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    color:var(--faint);
-  }
-  .section-rule{
-    flex:1;
-    height:1px;
-    background:var(--line-soft);
-  }
-  .section-count{
-    font-family:var(--mono);
-    font-size:11.5px;
-    color:var(--faint);
-    letter-spacing:0.04em;
-  }
+  /* ---------- dashboard row ---------- */
+  .dash{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,2vw,20px)}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,2.4vw,22px)}
+  .panel-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .panel-t{font-family:var(--mono);font-size:11.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}
+  .panel-s{font-family:var(--mono);font-size:11px;color:var(--faint)}
 
-  /* ---------- category grid ---------- */
-  .cats{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-    gap:clamp(12px,2vw,16px);
-  }
-  .cat{
-    display:block;
-    text-decoration:none;
-    padding:clamp(18px,3vw,22px);
-    border:1px solid var(--line-soft);
-    border-radius:2px;
-    background:rgba(var(--cyan-rgb),0.02);
-    transition:border-color 0.2s ease,transform 0.2s ease,background 0.2s ease;
-    position:relative;
-    overflow:hidden;
-  }
-  .cat::before{
-    content:'';
-    position:absolute;
-    left:0;top:0;bottom:0;
-    width:2px;
-    background:var(--accent,var(--cyan));
-    opacity:0.55;
-    transition:opacity 0.2s ease,width 0.2s ease;
-  }
-  .cat:hover,.cat:focus-visible{
-    border-color:rgba(var(--ink-rgb),0.3);
-    transform:translateY(-2px);
-    background:rgba(var(--cyan-rgb),0.05);
-  }
-  .cat:hover::before,.cat:focus-visible::before{opacity:1;width:3px}
-  .cat-tag{
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--accent,var(--cyan));
-    display:block;
-    margin-bottom:10px;
-  }
-  .cat-name{
-    font-family:var(--sans);
-    font-weight:600;
-    font-size:16px;
-    color:var(--ink);
-    display:block;
-    margin-bottom:6px;
-  }
-  .cat-desc{
-    font-family:var(--sans);
-    font-size:12.5px;
-    line-height:1.55;
-    color:var(--muted);
-  }
+  .views-top{display:flex;align-items:flex-end;gap:12px;margin-bottom:6px}
+  .views-n{font-family:var(--mono);font-size:clamp(26px,4vw,34px);font-weight:500;line-height:1;color:var(--ink)}
+  .views-d{font-family:var(--mono);font-size:12px;padding-bottom:3px}
+  .views-d.up{color:var(--cyan)} .views-d.down{color:var(--loss)}
+  .chart-box{position:relative}
+  .chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+  .vc-grid{stroke:rgba(var(--ink-rgb),0.08);stroke-width:1}
+  .vc-ax{font-family:var(--mono);font-size:10px;fill:var(--faint)}
+  .vc-area{fill:rgba(var(--amber-rgb),0.10)}
+  .vc-line{fill:none;stroke:var(--amber);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+  .vc-dot{fill:var(--amber)}
+  .vc-ghost{fill:none;stroke:rgba(var(--ink-rgb),0.14);stroke-width:2;stroke-dasharray:4 5}
+  .chart-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .chart-empty b{font-weight:500;color:var(--ink);font-size:13px}
 
-  /* ---------- post list ---------- */
-  .post{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid var(--line-soft);text-decoration:none;transition:padding-left 0.2s ease}
-  .post:first-of-type{border-top:none}
-  .post:hover,.post:focus-visible{padding-left:6px}
-  .post-meta{font-family:var(--mono);font-size:11.5px;color:var(--cyan);letter-spacing:0.04em;white-space:nowrap;flex:none;min-width:150px}
-  .post-title{font-family:var(--sans);font-size:15px;color:var(--ink);line-height:1.4;flex:1}
-  .post:hover .post-title,.post:focus-visible .post-title{color:var(--cyan)}
-  .post-arrow{font-family:var(--mono);color:var(--faint);flex:none}
-  .post:hover .post-arrow,.post:focus-visible .post-arrow{color:var(--cyan)}
-  .placeholder{font-family:var(--sans);font-size:13.5px;color:var(--muted);line-height:1.6}
-  @media (max-width:520px){
-    .post{flex-wrap:wrap;gap:4px 14px}
-    .post-meta{min-width:0}
-    .post-arrow{margin-left:auto}
-  }
+  .latest{list-style:none;margin:0;padding:0}
+  .latest li{border-top:1px solid var(--line)}
+  .latest li:first-child{border-top:none}
+  .latest a{display:flex;align-items:center;gap:10px;padding:10px 0;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.4}
+  .latest a:hover .lt,.latest a:focus-visible .lt{color:var(--cyan)}
+  .lt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ld{font-family:var(--mono);font-size:11px;color:var(--faint);flex:none}
+
+  /* ---------- chips & badges ---------- */
+  .chip{font-family:var(--mono);font-size:10.5px;letter-spacing:0.06em;font-weight:500;padding:3px 8px;border-radius:4px;flex:none;color:#fff;background:var(--c,var(--cyan))}
+  .c-amber{--c:var(--amber)} .c-cyan{--c:var(--cyan)}
+
+  /* ---------- category tabs ---------- */
+  .tabs-wrap{margin-top:clamp(34px,6vw,56px)}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+  .tab{font-family:var(--mono);font-size:12.5px;letter-spacing:0.04em;color:var(--muted);background:none;border:1px solid transparent;border-radius:20px;padding:6px 13px;cursor:pointer;transition:color .18s,border-color .18s,background .18s}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--ink);border-color:var(--line);background:var(--panel)}
+  .tab .n{color:var(--faint);margin-left:5px}
+  .tab:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+  .cat-desc{font-size:13.5px;color:var(--muted);margin:14px 0 4px;min-height:1.5em}
+
+  /* ---------- card grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,24px);margin-top:16px}
+  .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+  .card:hover,.card:focus-visible{transform:translateY(-3px);border-color:rgba(var(--ink-rgb),0.28);box-shadow:0 8px 24px rgba(var(--ink-rgb),0.08)}
+  .thumb{position:relative;aspect-ratio:1200/630;background:var(--bg);border-bottom:1px solid var(--line)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .chip{position:absolute;top:10px;right:10px}
+  .card-b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card-d{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:0.03em}
+  .card-t{font-weight:600;font-size:16.5px;line-height:1.35;color:var(--ink)}
+  .card:hover .card-t,.card:focus-visible .card-t{color:var(--cyan)}
+  .card-ko{font-family:var(--kr);font-size:13px;color:var(--muted)}
+  .card-x{font-size:13.5px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .empty{grid-column:1/-1;padding:28px 0;font-size:14px;color:var(--muted)}
+  .card[hidden],.empty[hidden]{display:none}
 
   /* ---------- footer ---------- */
-  footer{
-    margin-top:clamp(52px,10vw,96px);
-    padding-top:clamp(22px,4vw,30px);
-    border-top:1px solid var(--line-soft);
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:8px 18px;
-    font-family:var(--mono);
-    font-size:12.5px;
-    color:var(--muted);
-  }
+  footer{margin-top:clamp(52px,9vw,88px);padding-top:clamp(20px,4vw,28px);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
   footer .sep{color:rgba(var(--ink-rgb),0.3)}
   footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(var(--ink-rgb),0.25);padding-bottom:1px}
   footer a:hover,footer a:focus-visible{color:var(--cyan);border-color:var(--cyan)}
 
-  /* ---------- hero chart animation ---------- */
-  .line{stroke-dasharray:2400;stroke-dashoffset:2400;animation:draw 2.2s cubic-bezier(0.22,0.61,0.36,1) forwards}
-  .line-b{animation-delay:0.25s}
-  .dot{opacity:0;animation:fade 0.5s ease forwards}
-  .dot-a{animation-delay:2.0s}
-  .dot-b{animation-delay:2.3s}
-  @keyframes draw{to{stroke-dashoffset:0}}
-  @keyframes fade{to{opacity:1}}
-  @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(var(--amber-rgb),0.45)}
-    70%{box-shadow:0 0 0 9px rgba(var(--amber-rgb),0)}
-    100%{box-shadow:0 0 0 0 rgba(var(--amber-rgb),0)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .line{stroke-dashoffset:0;animation:none}
-    .dot{opacity:1;animation:none}
-    .pulse{animation:none}
-  }
+  @media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:720px){.dash{grid-template-columns:1fr}}
+  @media (max-width:560px){.grid{grid-template-columns:1fr}.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:none}}
+  @media (prefers-reduced-motion:reduce){.card,.card:hover{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -255,140 +117,103 @@
     <nav>
       <a class="mark" href="./index.html">thinkplot<b>lab</b></a>
       <div class="nav-links">
-        <a href="#quant">Quant</a>
-        <a href="#economy">Economy</a>
-        <a href="#history">History</a>
-        <a href="#philosophy">Philosophy</a>
-        <a href="#notes">Notes</a>
+        <a href="#quant" data-cat="quant">Quant</a>
+        <a href="#economy" data-cat="economy">Economy</a>
+        <a href="#history" data-cat="history">History</a>
+        <a href="#philosophy" data-cat="philosophy">Philosophy</a>
+        <a href="#notes" data-cat="notes">Notes</a>
         <a href="https://github.com/mikkkees">GitHub</a>
       </div>
     </nav>
 
-    <section class="hero">
-      <div class="plot" aria-hidden="true">
-        <svg viewBox="0 0 1000 300" role="img">
-          <path class="line line-a" d="M10 252 L 85 232 L 158 246 L 230 202 L 312 216 L 392 172 L 470 186 L 548 142 L 626 122 L 704 136 L 782 92 L 860 71 L 938 56 L 990 42"/>
-          <path class="line line-b" d="M10 256 L 85 249 L 158 231 L 230 241 L 312 201 L 392 221 L 470 196 L 548 206 L 626 176 L 704 191 L 782 161 L 860 176 L 938 151 L 990 132"/>
-          <circle class="dot dot-b" cx="990" cy="132" r="5" style="fill:var(--cyan);color:var(--cyan)"/>
-          <circle class="dot dot-a" cx="990" cy="42" r="5.5" style="fill:var(--amber);color:var(--amber)"/>
-        </svg>
-      </div>
-
+    <section class="intro">
       <p class="eyebrow">Quant × Economics × History</p>
       <h1>Digging into <em>quant</em>, economics, and history — in public, with AI.</h1>
+    </section>
 
-      <div class="status">
-        <span class="pulse" aria-hidden="true"></span>
-        <span>building in public · the archive keeps growing</span>
+    <!-- ============ Dashboard: views + latest ============ -->
+    <section class="dash">
+      <div class="panel" id="views">
+        <div class="panel-h"><span class="panel-t">Views</span><span class="panel-s" id="views-range">last 4 weeks</span></div>
+        <div class="views-top"><span class="views-n" id="views-total">—</span><span class="views-d" id="views-delta"></span></div>
+        <div class="chart-box" id="views-chart">
+          <svg viewBox="0 0 520 180" aria-hidden="true">
+            <path class="vc-ghost" d="M8 160 L60 150 L112 156 L164 128 L216 136 L268 110 L320 118 L372 90 L424 78 L476 60 L512 48"/>
+          </svg>
+          <div class="chart-empty"><b>Counting starts soon</b><span>방문 집계 준비 중</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><span class="panel-t">Latest</span><span class="panel-s">최신 글</span></div>
+        <ul class="latest">
+          <li><a href="./lookalikes.html"><span class="chip c-cyan">Philosophy</span><span class="lt">닮은 사람은 예고편이다</span><span class="ld">11.19</span></a></li>
+          <li><a href="./floor.html"><span class="chip c-cyan">Philosophy</span><span class="lt">바닥부터</span><span class="ld">11.15</span></a></li>
+          <li><a href="./pipeline.html"><span class="chip c-cyan">Philosophy</span><span class="lt">커밋 하나</span><span class="ld">11.15</span></a></li>
+          <li><a href="./barbell.html"><span class="chip c-cyan">Philosophy</span><span class="lt">가운데는 비워둔다</span><span class="ld">07.03</span></a></li>
+          <li><a href="./haa-backtest.html"><span class="chip c-amber">Quant</span><span class="lt">같은 수익, 절반의 낙폭</span><span class="ld">06.26</span></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ============ Topics ============ -->
-    <section class="section" id="topics">
-      <div class="section-head">
-        <span class="section-label">Topics</span>
-        <span class="section-rule"></span>
+    <!-- ============ Categories + posts ============ -->
+    <section class="tabs-wrap" id="posts">
+      <div class="tabs" role="tablist" aria-label="Categories">
+        <button class="tab" role="tab" data-cat="all" aria-selected="true">All<span class="n">5</span></button>
+        <button class="tab" role="tab" data-cat="quant" aria-selected="false">Quant<span class="n">1</span></button>
+        <button class="tab" role="tab" data-cat="economy" aria-selected="false">Economy<span class="n">0</span></button>
+        <button class="tab" role="tab" data-cat="history" aria-selected="false">History<span class="n">0</span></button>
+        <button class="tab" role="tab" data-cat="philosophy" aria-selected="false">Philosophy<span class="n">4</span></button>
+        <button class="tab" role="tab" data-cat="notes" aria-selected="false">Notes<span class="n">0</span></button>
       </div>
-      <div class="cats">
-        <a class="cat" href="#quant" style="--accent:var(--amber)">
-          <span class="cat-tag">Quant</span>
-          <span class="cat-name">Quant Investing</span>
-          <span class="cat-desc">Asset allocation, backtests, and automated trading systems.</span>
+      <p class="cat-desc" id="cat-desc" data-desc-quant="Asset allocation, backtests, and automated trading systems." data-desc-economy="Macro indicators, markets, and how the money world works." data-desc-history="Timelines, maps, and notes on world civilizations." data-desc-philosophy="Thinking frameworks, mental models, and how I make decisions." data-desc-notes="Short thoughts, tools, and what I'm reading."></p>
+      <div class="grid" id="grid">
+        <a class="card" href="./lookalikes.html" data-cat="philosophy">
+          <div class="thumb"><img src="./assets/og/lookalikes.png" alt="" loading="lazy" width="1200" height="630"><span class="chip c-cyan">Philosophy</span></div>
+          <div class="card-b">
+            <span class="card-d">2026.11.19</span>
+            <span class="card-t">The trailer — I asked AI who I resemble most</span>
+            <span class="card-ko">닮은 사람은 예고편이다</span>
+            <span class="card-x">Zhuge Liang, Munger, Franklin, Thorp, and a cartoon spy. Resemblance turned out to be a trailer, not a compliment.</span>
+          </div>
         </a>
-        <a class="cat" href="#economy" style="--accent:var(--cyan)">
-          <span class="cat-tag">Economy</span>
-          <span class="cat-name">Economics</span>
-          <span class="cat-desc">Macro indicators, markets, and how the money world works.</span>
+        <a class="card" href="./floor.html" data-cat="philosophy">
+          <div class="thumb"><img src="./assets/og/floor.png" alt="" loading="lazy" width="1200" height="630"><span class="chip c-cyan">Philosophy</span></div>
+          <div class="card-b">
+            <span class="card-d">2026.11.15</span>
+            <span class="card-t">Floor first — cap the downside, leave the lid open</span>
+            <span class="card-ko">바닥부터</span>
+            <span class="card-x">I can't predict how high things go, but I can decide how far they're allowed to fall. Barbell part two.</span>
+          </div>
         </a>
-        <a class="cat" href="#history" style="--accent:var(--amber)">
-          <span class="cat-tag">History</span>
-          <span class="cat-name">History</span>
-          <span class="cat-desc">Timelines, maps, and notes on world civilizations.</span>
+        <a class="card" href="./pipeline.html" data-cat="philosophy">
+          <div class="thumb"><img src="./assets/og/pipeline.png" alt="" loading="lazy" width="1200" height="630"><span class="chip c-cyan">Philosophy</span></div>
+          <div class="card-b">
+            <span class="card-d">2026.11.15</span>
+            <span class="card-t">One commit — auditing the pipeline behind this blog</span>
+            <span class="card-ko">커밋 하나</span>
+            <span class="card-x">I said the only human step was one commit. Then I ran the pipeline end to end and counted.</span>
+          </div>
         </a>
-        <a class="cat" href="#philosophy" style="--accent:var(--cyan)">
-          <span class="cat-tag">Philosophy</span>
-          <span class="cat-name">Philosophy</span>
-          <span class="cat-desc">Thinking frameworks, mental models, and how I make decisions.</span>
+        <a class="card" href="./barbell.html" data-cat="philosophy">
+          <div class="thumb"><img src="./assets/og/barbell.png" alt="" loading="lazy" width="1200" height="630"><span class="chip c-cyan">Philosophy</span></div>
+          <div class="card-b">
+            <span class="card-d">2026.07.03</span>
+            <span class="card-t">Nothing in the middle — the barbell behind this blog</span>
+            <span class="card-ko">가운데는 비워둔다</span>
+            <span class="card-x">One end that can't break, one end that's allowed to blow up, nothing in between.</span>
+          </div>
         </a>
-        <a class="cat" href="#notes" style="--accent:var(--amber)">
-          <span class="cat-tag">Notes</span>
-          <span class="cat-name">Notes</span>
-          <span class="cat-desc">Short thoughts, tools, and what I'm reading.</span>
+        <a class="card" href="./haa-backtest.html" data-cat="quant">
+          <div class="thumb"><img src="./assets/og/haa-backtest.png" alt="" loading="lazy" width="1200" height="630"><span class="chip c-amber">Quant</span></div>
+          <div class="card-b">
+            <span class="card-d">2026.06.26</span>
+            <span class="card-t">Same return, half the drawdown — HAA-Simple backtest</span>
+            <span class="card-ko">같은 수익, 절반의 낙폭</span>
+            <span class="card-x">Keeping almost all of the market's return while cutting the max drawdown to less than half.</span>
+          </div>
         </a>
+        <p class="empty" id="empty" hidden>Coming soon — nothing here yet.</p>
       </div>
-    </section>
-
-    <!-- ============ Quant ============ -->
-    <section class="section" id="quant">
-      <div class="section-head">
-        <span class="section-label">Quant · Investing</span>
-        <span class="section-rule"></span>
-        <span class="section-count">1</span>
-      </div>
-      <a class="post" href="./haa-backtest.html">
-        <span class="post-meta">2026.06.26 · Quant</span>
-        <span class="post-title">Same return, half the drawdown — HAA-Simple backtest</span>
-        <span class="post-arrow">→</span>
-      </a>
-    </section>
-
-    <!-- ============ Economy ============ -->
-    <section class="section" id="economy">
-      <div class="section-head">
-        <span class="section-label">Economy · Markets &amp; Macro</span>
-        <span class="section-rule"></span>
-        <span class="section-count">0</span>
-      </div>
-      <p class="placeholder">Coming soon — macro indicators, market notes, and economic data.</p>
-    </section>
-
-    <!-- ============ History ============ -->
-    <section class="section" id="history">
-      <div class="section-head">
-        <span class="section-label">History · Civilizations</span>
-        <span class="section-rule"></span>
-        <span class="section-count">0</span>
-      </div>
-      <p class="placeholder">Coming soon — timelines, historical maps, and civilization notes.</p>
-    </section>
-
-    <!-- ============ Philosophy ============ -->
-    <section class="section" id="philosophy">
-      <div class="section-head">
-        <span class="section-label">Philosophy</span>
-        <span class="section-rule"></span>
-        <span class="section-count">4</span>
-      </div>
-      <a class="post" href="./lookalikes.html">
-        <span class="post-meta">2026.11.19 · Philosophy</span>
-        <span class="post-title">The trailer — I asked AI who I resemble most</span>
-        <span class="post-arrow">→</span>
-      </a>
-      <a class="post" href="./floor.html">
-        <span class="post-meta">2026.11.15 · Philosophy</span>
-        <span class="post-title">Floor first — cap the downside, leave the lid open</span>
-        <span class="post-arrow">→</span>
-      </a>
-      <a class="post" href="./pipeline.html">
-        <span class="post-meta">2026.11.15 · Philosophy</span>
-        <span class="post-title">One commit — auditing the pipeline behind this blog</span>
-        <span class="post-arrow">→</span>
-      </a>
-      <a class="post" href="./barbell.html">
-        <span class="post-meta">2026.07.03 · Philosophy</span>
-        <span class="post-title">Nothing in the middle — the barbell behind this blog</span>
-        <span class="post-arrow">→</span>
-      </a>
-    </section>
-
-    <!-- ============ Notes ============ -->
-    <section class="section" id="notes">
-      <div class="section-head">
-        <span class="section-label">Notes</span>
-        <span class="section-rule"></span>
-        <span class="section-count">0</span>
-      </div>
-      <p class="placeholder">Coming soon — short thoughts and tools.</p>
     </section>
 
     <footer>
@@ -401,5 +226,53 @@
       <a href="./feed.xml">rss</a>
     </footer>
   </div>
+
+  <script>
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.tab'));
+    var cards=[].slice.call(document.querySelectorAll('.card'));
+    var navs=[].slice.call(document.querySelectorAll('.nav-links a[data-cat]'));
+    var desc=document.getElementById('cat-desc'), empty=document.getElementById('empty');
+    var valid=['all'].concat(tabs.map(function(t){return t.dataset.cat}));
+    function show(cat,scroll){
+      if(valid.indexOf(cat)<0) cat='all';
+      tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.cat===cat?'true':'false')});
+      navs.forEach(function(a){a.setAttribute('aria-current',a.dataset.cat===cat?'true':'false')});
+      var n=0; cards.forEach(function(c){var on=cat==='all'||c.dataset.cat===cat; c.hidden=!on; if(on)n++});
+      empty.hidden=n>0;
+      desc.textContent=cat==='all'?'':(desc.getAttribute('data-desc-'+cat)||'');
+      if(scroll) document.getElementById('posts').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    tabs.forEach(function(t){t.addEventListener('click',function(){
+      var c=t.dataset.cat; history.replaceState(null,'',c==='all'?location.pathname:'#'+c); show(c,false);
+    })});
+    window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'all',true)});
+    show(location.hash.slice(1)||'all',!!location.hash);
+
+    // ---- views chart: reads assets/stats.json ({"days":[{"d":"YYYY-MM-DD","v":N},...]}) ----
+    fetch('./assets/stats.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      var days=(j&&j.days)||[]; if(days.length<2) return;
+      days=days.slice(-28);
+      var W=520,H=180,L=34,R=10,T=10,B=24,pw=W-L-R,ph=H-T-B;
+      var max=Math.max.apply(null,days.map(function(x){return x.v}))||1;
+      var step=Math.pow(10,Math.floor(Math.log10(max))); var top=Math.ceil(max/step)*step;
+      var X=function(i){return L+i*(pw/(days.length-1))}, Y=function(v){return T+ph-v/top*ph};
+      var svg='';
+      [0,top/2,top].forEach(function(v){svg+='<line class="vc-grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="vc-ax" x="'+(L-6)+'" y="'+(Y(v)+3)+'" text-anchor="end">'+(v>=1000?(v/1000)+'k':v)+'</text>'});
+      var pts=days.map(function(x,i){return X(i).toFixed(1)+' '+Y(x.v).toFixed(1)});
+      svg+='<path class="vc-area" d="M'+X(0)+' '+Y(0)+' L'+pts.join(' L')+' L'+X(days.length-1)+' '+Y(0)+'Z"/>';
+      svg+='<path class="vc-line" d="M'+pts.join(' L')+'"/>';
+      var last=days.length-1; svg+='<circle class="vc-dot" cx="'+X(last)+'" cy="'+Y(days[last].v)+'" r="4"/>';
+      [0,Math.floor(last/2),last].forEach(function(i){svg+='<text class="vc-ax" x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle">'+days[i].d.slice(5).replace('-','.')+'</text>'});
+      var box=document.getElementById('views-chart');
+      box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily views, last '+days.length+' days">'+svg+'</svg>';
+      var sum=function(a){return a.reduce(function(s,x){return s+x.v},0)};
+      var total=sum(days); document.getElementById('views-total').textContent=total.toLocaleString('en-US');
+      document.getElementById('views-range').textContent='last '+days.length+' days';
+      var h=Math.floor(days.length/2), a=sum(days.slice(0,h)), b=sum(days.slice(-h));
+      if(a>0){var p=Math.round((b-a)/a*100), d=document.getElementById('views-delta'); d.textContent=(p>=0?'+':'')+p+'%'; d.className='views-d '+(p>=0?'up':'down');}
+    }).catch(function(){});
+  })();
+  </script>
 </body>
 </html>
